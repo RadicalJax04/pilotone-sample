@@ -202,7 +202,10 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
 
 /* flowing logos inside D's section */
 .brands-d .marquee{margin-top:clamp(1.5rem,3vw,2.5rem)}
-.brands-d .row li{background:#fff;border-radius:0}
+/* brand logos are bubbles (tools/bubbles.py, Pilot One's partner-bubble style): no white tile, only the circle */
+.brands-d .row li{background:none;border:0;border-radius:50%;padding:0}
+.brands-d .row li:hover{transform:none;box-shadow:none}
+.brands-d .row img{border-radius:50%}
 
 /* ---------- David's portrait on its own (the globe photo was taken out) ---------- */
 .bureau .photos{padding-bottom:2.5rem}
