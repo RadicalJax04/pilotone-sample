@@ -255,8 +255,10 @@
 </main>
 <!-- Brand list request: every "request" button opens this; Pilot One emails the list and keeps the contact -->
 <dialog class="ldlg" id="list-dlg" aria-labelledby="ldlg-h">
-  <form class="pform lform" id="lform" data-endpoint="" novalidate>
+  <form class="pform lform" id="lform" data-endpoint="https://formspree.io/f/mljbaqep" novalidate>
     <input type="hidden" name="form" value="Brand list request">
+    <input type="hidden" name="_subject" value="Brand list request">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <button class="ldlg-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     <div class="ldlg-head">
       <p class="eyebrow">Brand list</p>

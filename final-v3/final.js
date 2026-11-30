@@ -81,8 +81,8 @@
 })();
 
 /* v2: brand lists are requested, not downloaded. Every [data-list] button opens the request form with that list
-   ticked; the request goes to the form service in data-endpoint (which keeps the contact log), or, until one is set
-   up, to the visitor's email app addressed to Pilot One. Pilot One then emails the list and follows up on prices. */
+   ticked; the request goes to the form service in data-endpoint (Formspree, which keeps the contact log; _subject
+   names the company, _gotcha is its spam trap), or, if that is ever emptied, to the visitor's email app. Pilot One then emails the list and follows up on prices. */
 (function () {
   'use strict';
   var dlg = document.getElementById('list-dlg'), form = document.getElementById('lform');
@@ -136,7 +136,7 @@
     var endpoint = form.getAttribute('data-endpoint');
     if (endpoint) {
       var btn = form.querySelector('button[type=submit]'); btn.disabled = true; say('Sending...');
-      var fd = new FormData(form); fd.set('lists', d.lists.join(', '));
+      var fd = new FormData(form); fd.set('lists', d.lists.join(', ')); fd.set('_subject', 'Brand list request: ' + d.company);
       fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error(r.status); thanks(d); form.reset(); })
         .catch(function () { say('That didn’t send. Please email us at ' + TO + ' instead.', true); })
