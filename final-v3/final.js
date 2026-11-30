@@ -80,6 +80,19 @@
 
 })();
 
+/* header phone: hidden as ***** until clicked; the number sits encoded in data-n, so it is not in the page as text */
+(function () {
+  var b = document.querySelector('.telr');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var n = atob(b.getAttribute('data-n')), a = document.createElement('a');
+    a.className = 'tel shown'; a.href = 'tel:' + n.replace(/\s/g, '');
+    a.setAttribute('aria-label', 'Call ' + n);
+    a.innerHTML = b.querySelector('svg').outerHTML + '<span></span>'; a.querySelector('span').textContent = n;
+    b.replaceWith(a); a.focus();
+  });
+})();
+
 /* v2: brand lists are requested, not downloaded. Every [data-list] button opens the request form with that list
    ticked; the request goes to the form service in data-endpoint (Formspree, which keeps the contact log; _subject
    names the company, _gotcha is its spam trap), or, if that is ever emptied, to the visitor's email app. Pilot One then emails the list and follows up on prices. */
