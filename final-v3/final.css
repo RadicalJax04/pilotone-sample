@@ -204,9 +204,16 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
 .brands-d .marquee{margin-top:clamp(1.5rem,3vw,2.5rem)}
 .brands-d .row li{background:#fff;border-radius:0}
 
-/* ---------- partner logos: Pilot One's own round badges (transparent corners), a flat offset sheet behind ---------- */
-.partners .plogos li{background:none;padding:0;border-radius:50%;box-shadow:.625rem .625rem 0 0 var(--sheet-a)}
-.partners .plogos img{border-radius:50%}
+/* ---------- David's portrait on its own (the globe photo was taken out) ---------- */
+.bureau .photos{padding-bottom:2.5rem}
+.bureau .p-david{grid-column:2 / 12}
+
+/* ---------- partner logos: the marks alone on the dark page (lifted off their lavender circles; black lettering
+   turned white so it reads on navy, Wholesaler4U's red box keeps its own black) ---------- */
+.partners .plogos{align-items:center}
+.partners .plogos li{background:none;padding:0;border-radius:0;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;min-width:0}
+.partners .plogos img{width:auto;height:auto;max-width:100%;max-height:clamp(3.25rem,5vw,5rem);border-radius:0}
+.partners .plogos img[src*="kaufland"]{max-height:clamp(4.5rem,7vw,7rem)}   /* square mark: a little taller so it weighs the same as the wide ones */
 
 /* ---------- forms ---------- */
 .pform{display:grid;gap:1rem;padding:clamp(1.25rem,2.5vw,2rem);background:var(--surface);border:1px solid var(--line);box-shadow:.875rem .875rem 0 0 var(--sheet-a)}
