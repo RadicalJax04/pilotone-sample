@@ -204,6 +204,10 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
 .brands-d .marquee{margin-top:clamp(1.5rem,3vw,2.5rem)}
 .brands-d .row li{background:#fff;border-radius:0}
 
+/* ---------- partner logos: Pilot One's own round badges (transparent corners), a flat offset sheet behind ---------- */
+.partners .plogos li{background:none;padding:0;border-radius:50%;box-shadow:.625rem .625rem 0 0 var(--sheet-a)}
+.partners .plogos img{border-radius:50%}
+
 /* ---------- forms ---------- */
 .pform{display:grid;gap:1rem;padding:clamp(1.25rem,2.5vw,2rem);background:var(--surface);border:1px solid var(--line);box-shadow:.875rem .875rem 0 0 var(--sheet-a)}
 .pform .f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:end}
