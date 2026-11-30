@@ -202,7 +202,7 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
 
 /* flowing logos inside D's section */
 .brands-d .marquee{margin-top:clamp(1.5rem,3vw,2.5rem)}
-/* brand logos are bubbles (tools/bubbles.py, Pilot One's partner-bubble style): no white tile, only the circle */
+/* brand logos: Pilot One's own bubbles (ZIP 2), only the white outside each circle see-through; no tile behind */
 .brands-d .row li{background:none;border:0;border-radius:50%;padding:0}
 .brands-d .row li:hover{transform:none;box-shadow:none}
 .brands-d .row img{border-radius:50%}
