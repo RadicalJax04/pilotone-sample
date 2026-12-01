@@ -108,7 +108,7 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
 .step-d:last-child{min-height:calc(100svh - 8rem)}
 
 /* ---------- services ---------- */
-.svc-d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(1.25rem,2.5vw,2.5rem);align-items:stretch}
+.svc-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.25rem,2.5vw,2.5rem);align-items:stretch}
 .svc-d .svc-head{position:static;display:flex;flex-direction:column;gap:1rem}
 .svc-card{display:flex;flex-direction:column;gap:.75rem;padding:2rem;background:var(--surface);border:1px solid var(--line);transition:translate .3s var(--ease),box-shadow .3s var(--ease)}
 .svc-card:hover{translate:-.25rem -.25rem;box-shadow:.625rem .625rem 0 0 var(--sheet-a)}
@@ -209,7 +209,7 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
 
 /* ---------- David's portrait on its own (the globe photo was taken out) ---------- */
 .bureau .photos{padding-bottom:2.5rem}
-.bureau .p-david{grid-column:2 / 12}
+.bureau .p-david{grid-column:3 / 11}   /* 20% smaller than before, at Pilot One's request */
 
 /* ---------- partner logos: Pilot One's own bubbles (only the white outside each circle is see-through) ---------- */
 .partners .plogos li{background:none;padding:0;border-radius:50%;box-shadow:.625rem .625rem 0 0 var(--sheet-a)}
@@ -218,12 +218,31 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
 /* ---------- header phone: masked as ***** with a "Show" cue; a click swaps in the real number as a call link ---------- */
 .telr{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .375rem;background:none;border:0;color:var(--ink);font:600 1.04rem/1 var(--f-body);cursor:pointer;white-space:nowrap}
 .telr svg,.head .tel svg{width:1.125rem;height:1.125rem;fill:none;stroke:var(--brand);stroke-width:1.8}
-.telr-mask{letter-spacing:.12em;translate:0 .15em}
 .telr-cue{font:800 .7rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--brand);border:1px solid currentColor;padding:.3rem .45rem}
 .telr:hover .telr-cue,.telr:focus-visible .telr-cue{background:var(--brand);color:var(--paper)}
 .telr:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:2px}
 .head .tel.shown span{display:inline!important}
-@media (min-width:761px) and (max-width:1180px){.telr-mask{display:none}.head:has(.tel.shown) .btn.small{display:none}}   /* tablet: menu + button leave no room for both */
+@media (min-width:761px) and (max-width:1180px){.head:has(.tel.shown) .btn.small{display:none}}   /* tablet: menu + button leave no room for both */
+
+/* ---------- revolving genre in the brand list title ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rot{display:block;color:var(--brand);min-height:1.1em}
+.rot-w{display:inline-block;transition:opacity .3s ease,translate .3s ease}
+.rot-w.out{opacity:0;translate:0 -.35em}.rot-w.pre{opacity:0;translate:0 .35em;transition:none}
+@media (prefers-reduced-motion:reduce){
+  .rot-w{transition:opacity .35s ease!important}.rot-w.out,.rot-w.pre{translate:none}.rot-w.pre{transition:none!important}
+  /* "how the bureau works" kept smooth when Windows animations are off: the step fades and the diagram's changes keep
+     their easing instead of snapping, and the goods keep travelling at step 3 */
+  .how .step-d{transition:opacity .5s!important}
+  .stepbar button{transition:color .25s,border-color .25s!important}
+  .diagram .nd{transition:fill .4s!important}
+  .diagram .links path{transition:stroke-dashoffset 1.2s var(--ease),stroke .4s!important}
+  .diagram .tag{transition:opacity .5s,transform 1s var(--ease)!important}
+  .diagram .meet{transition:opacity .5s!important}
+  .diagram .chk{transition:opacity .4s .6s!important}
+  .stage[data-stage="2"] .pk{animation-name:travel!important;animation-duration:4.2s!important;animation-timing-function:var(--ease)!important;animation-iteration-count:infinite!important}
+  .stage[data-stage="2"] .p2{animation-delay:1s!important}.stage[data-stage="2"] .p3{animation-delay:2s!important}.stage[data-stage="2"] .p4{animation-delay:3s!important}
+}
 
 /* ---------- forms ---------- */
 .pform{display:grid;gap:1rem;padding:clamp(1.25rem,2.5vw,2rem);background:var(--surface);border:1px solid var(--line);box-shadow:.875rem .875rem 0 0 var(--sheet-a)}
@@ -264,6 +283,7 @@ html:has(.ldlg[open]){overflow:hidden}
   .ldlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;box-shadow:none}
 }
 
+@media (max-width:1280px) and (min-width:1001px){.svc-d{grid-template-columns:repeat(3,minmax(0,1fr))}.svc-d .svc-head{grid-column:1/-1}}
 @media (max-width:1000px){
   .offer-grid{grid-template-columns:minmax(0,1fr)}
   .offer-intro{position:static}

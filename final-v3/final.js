@@ -80,7 +80,24 @@
 
 })();
 
-/* header phone: hidden as ***** until clicked; the number sits encoded in data-n, so it is not in the page as text */
+/* brand list title: the genre after "Brands for" revolves; only while on screen and the tab is visible */
+(function () {
+  var r = document.querySelector('.rot'); if (!r) return;
+  var w = r.querySelector('.rot-w'), words = r.getAttribute('data-words').split('|').map(function (x) { var t = document.createElement('textarea'); t.innerHTML = x; return t.value; });
+  var i = 0, on = false, timer = 0;
+  function next() {
+    w.classList.add('out');
+    setTimeout(function () {
+      i = (i + 1) % words.length; w.textContent = words[i];
+      w.classList.remove('out'); w.classList.add('pre'); void w.offsetWidth; w.classList.remove('pre');
+    }, 320);
+  }
+  function run() { clearInterval(timer); if (on && !document.hidden) timer = setInterval(next, 2400); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; run(); }).observe(r); else { on = true; run(); }
+  document.addEventListener('visibilitychange', run);
+})();
+
+/* header phone: just a "Show" button until clicked; the number sits encoded in data-n, so it is not in the page as text */
 (function () {
   var b = document.querySelector('.telr');
   if (!b) return;
