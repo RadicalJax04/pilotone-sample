@@ -104,7 +104,7 @@
       wrap.animate(back, { duration: 240, easing: 'cubic-bezier(.1,.6,.5,1)' }).onfinish = function () { busy = false; if (want > -1) { var w = want; want = -1; flip(w); } };
     };
   }
-  function run() { clearInterval(timer); if (seen && !held && !document.hidden) timer = setInterval(function () { flip((i + 1) % faces.length); }, 3600); }
+  function run() { clearInterval(timer); if (seen && !held && !document.hidden) timer = setInterval(function () { flip((i + 1) % faces.length); }, 2200); }   // one flip every 2.2s (was 3.6s)
   tabs.forEach(function (t, n) { t.addEventListener('click', function () { flip(n); run(); }); });
   box.addEventListener('pointerenter', function () { held = true; run(); });
   box.addEventListener('pointerleave', function () { held = false; run(); });
