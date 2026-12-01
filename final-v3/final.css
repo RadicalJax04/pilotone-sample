@@ -229,23 +229,10 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
    so 2560x1440 and other big screens show the same layout as 1920x1080, just larger, instead of a narrow column. */
 :root{--max:110rem}
 
-/* ---------- what we offer: one box flips through Dental, Skin and Hair; More Categories stays as it is ----------
-   All three faces share one grid cell, so the box is as tall as the tallest and nothing jumps when it flips. The flip
-   is flat (squash to a line and back, no 3D). Tabs underneath name the three and jump to one. */
-.cyc{display:flex;flex-direction:column;gap:.75rem;min-width:0}
-.cyc-faces{display:grid;flex:1;transform-origin:50% 50%}
-.cyc-face{grid-area:1/1;visibility:hidden}
-.cyc-face.on{visibility:visible}
-.cyc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.375rem}
-.cyc-tabs button{appearance:none;border:0;border-top:2px solid var(--line);background:none;text-align:left;padding:.5rem .125rem .25rem;color:var(--muted);font:700 .78rem/1.25 var(--f-body);letter-spacing:.04em;cursor:pointer;transition:color .25s,border-color .25s}
-.cyc-tabs button:hover{color:var(--ink)}
-.cyc-tabs button[aria-pressed="true"]{border-color:var(--brand);color:var(--ink)}
-.cyc-tabs button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.cyc-tabs button{transition:color .25s,border-color .25s!important}}
-
 /* ---------- revolving genre in the brand list title ---------- */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rot{display:block;color:var(--brand);min-height:1.1em}
+.rot-inline{display:inline;min-height:0;color:inherit}.nowrap{white-space:nowrap}   /* hero: the blue word revolves, "The" + word stay on one line */
 .rot-w{display:inline-block;transition:opacity .3s ease,translate .3s ease}
 .rot-w.out{opacity:0;translate:0 -.35em}.rot-w.pre{opacity:0;translate:0 .35em;transition:none}
 @media (prefers-reduced-motion:reduce){
