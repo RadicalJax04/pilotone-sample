@@ -141,7 +141,7 @@
     </div>
   </section>
 
-  <!-- WHAT WE OFFER: four category lists, each a PDF download, and the full list -->
+  <!-- WHAT WE OFFER: one box that flips through Dental, Skin and Hair; More Categories beside it; the full list -->
   <section class="sec offer" id="offer" aria-labelledby="offer-h">
     <div class="wrap">
       <h2 id="offer-h" class="offer-h">What we offer</h2>
@@ -153,21 +153,26 @@
           <p class="offer-note">PDF by email · 289 brands, A to Z in each category</p>
         </div>
         <ul class="cats">
-          <li><button class="cat" type="button" data-list="dental" aria-haspopup="dialog">
-            <span class="cat-img"><img src="img/cat-dental-p1.jpg" alt="" width="1200" height="800" loading="lazy"></span>
-            <span class="cat-name">Dental &amp; Medical <span class="cat-n">145 brands</span></span>
-            <span class="cat-subs"><span>Dental Care (134)</span><span>Medical &amp; Lab (11)</span></span>
-            <span class="cat-dl">Request the list</span></button></li>
-          <li><button class="cat" type="button" data-list="beauty" aria-haspopup="dialog">
-            <span class="cat-img"><img src="img/cat-beauty-p1.jpg" alt="" width="1200" height="800" loading="lazy"></span>
-            <span class="cat-name">Skin Care &amp; Beauty <span class="cat-n">60 brands</span></span>
-            <span class="cat-subs"><span>Skin Care (44)</span><span>Beauty: makeup, nails and lashes (16)</span></span>
-            <span class="cat-dl">Request the list</span></button></li>
-          <li><button class="cat" type="button" data-list="hair" aria-haspopup="dialog">
-            <span class="cat-img"><img src="img/cat-hair-p1.jpg" alt="" width="1200" height="800" loading="lazy"></span>
-            <span class="cat-name">Hair &amp; Grooming <span class="cat-n">46 brands</span></span>
-            <span class="cat-subs"><span>Hair Care (29)</span><span>Men's Grooming (9)</span><span>Beauty Tools (8)</span></span>
-            <span class="cat-dl">Request the list</span></button></li>
+          <li class="cyc" data-cycle>
+            <div class="cyc-faces">
+            <button class="cat cyc-face on" type="button" data-list="dental" aria-haspopup="dialog">
+              <span class="cat-img"><img src="img/cat-dental-p1.jpg" alt="" width="1200" height="800" loading="lazy"></span>
+              <span class="cat-name">Dental &amp; Medical <span class="cat-n">145 brands</span></span>
+              <span class="cat-subs"><span>Dental Care (134)</span><span>Medical &amp; Lab (11)</span></span>
+              <span class="cat-dl">Request the list</span></button>
+            <button class="cat cyc-face" inert type="button" data-list="beauty" aria-haspopup="dialog">
+              <span class="cat-img"><img src="img/cat-beauty-p1.jpg" alt="" width="1200" height="800" loading="lazy"></span>
+              <span class="cat-name">Skin Care &amp; Beauty <span class="cat-n">60 brands</span></span>
+              <span class="cat-subs"><span>Skin Care (44)</span><span>Beauty: makeup, nails and lashes (16)</span></span>
+              <span class="cat-dl">Request the list</span></button>
+            <button class="cat cyc-face" inert type="button" data-list="hair" aria-haspopup="dialog">
+              <span class="cat-img"><img src="img/cat-hair-p1.jpg" alt="" width="1200" height="800" loading="lazy"></span>
+              <span class="cat-name">Hair &amp; Grooming <span class="cat-n">46 brands</span></span>
+              <span class="cat-subs"><span>Hair Care (29)</span><span>Men's Grooming (9)</span><span>Beauty Tools (8)</span></span>
+              <span class="cat-dl">Request the list</span></button>
+            </div>
+            <div class="cyc-tabs" aria-label="Choose a category"><button type="button" data-i="0" aria-pressed="true">Dental &amp; Medical</button><button type="button" data-i="1" aria-pressed="false">Skin Care &amp; Beauty</button><button type="button" data-i="2" aria-pressed="false">Hair &amp; Grooming</button></div>
+          </li>
           <li><button class="cat" type="button" data-list="more" aria-haspopup="dialog">
             <span class="cat-img"><img src="img/cat-more-p1.jpg" alt="" width="1200" height="800" loading="lazy"></span>
             <span class="cat-name">More Categories <span class="cat-n">39 brands</span></span>

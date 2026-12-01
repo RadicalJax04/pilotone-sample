@@ -80,6 +80,40 @@
 
 })();
 
+/* what we offer: the first box flips Dental -> Skin -> Hair every few seconds; pauses while pointed at or focused,
+   while off screen and while the tab is hidden; the tabs underneath jump straight to one */
+(function () {
+  var box = document.querySelector('[data-cycle]'); if (!box) return;
+  var faces = [].slice.call(box.querySelectorAll('.cyc-face')), tabs = [].slice.call(box.querySelectorAll('.cyc-tabs button'));
+  var wrap = box.querySelector('.cyc-faces'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0, seen = false, held = false, busy = false, want = -1, timer = 0;
+  function show(k) {
+    faces.forEach(function (f, n) { var on = n === k; f.classList.toggle('on', on); if (on) f.removeAttribute('inert'); else f.setAttribute('inert', ''); });
+    tabs.forEach(function (t, n) { t.setAttribute('aria-pressed', String(n === k)); });
+    i = k;
+  }
+  function flip(k) {
+    if (busy) { want = k; return; }            // a click mid-flip waits for the flip to finish
+    if (k === i) return;
+    if (!wrap.animate) { show(k); return; }
+    busy = true;
+    var out = reduce ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }];
+    var back = reduce ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }];
+    wrap.animate(out, { duration: 200, easing: 'cubic-bezier(.5,0,.9,.4)' }).onfinish = function () {
+      show(k);
+      wrap.animate(back, { duration: 240, easing: 'cubic-bezier(.1,.6,.5,1)' }).onfinish = function () { busy = false; if (want > -1) { var w = want; want = -1; flip(w); } };
+    };
+  }
+  function run() { clearInterval(timer); if (seen && !held && !document.hidden) timer = setInterval(function () { flip((i + 1) % faces.length); }, 3600); }
+  tabs.forEach(function (t, n) { t.addEventListener('click', function () { flip(n); run(); }); });
+  box.addEventListener('pointerenter', function () { held = true; run(); });
+  box.addEventListener('pointerleave', function () { held = false; run(); });
+  box.addEventListener('focusin', function () { held = true; run(); });
+  box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { held = false; run(); } });
+  document.addEventListener('visibilitychange', run);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: .3 }).observe(box); else { seen = true; run(); }
+})();
+
 /* brand list title: the genre after "Brands for" revolves; only while on screen and the tab is visible */
 (function () {
   var r = document.querySelector('.rot'); if (!r) return;
