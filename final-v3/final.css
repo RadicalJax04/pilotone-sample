@@ -224,6 +224,11 @@ h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.035em;line-height:1.
 .head .tel.shown span{display:inline!important}
 @media (min-width:761px) and (max-width:1180px){.head:has(.tel.shown) .btn.small{display:none}}   /* tablet: menu + button leave no room for both */
 
+/* ---------- same proportions on every screen: the content column scales with the text (base.css sizes the text
+   from the window: 1/120 of its width, or 1/60 of its height if that is smaller). 110rem = the old 1760px at 1920x1080,
+   so 2560x1440 and other big screens show the same layout as 1920x1080, just larger, instead of a narrow column. */
+:root{--max:110rem}
+
 /* ---------- revolving genre in the brand list title ---------- */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rot{display:block;color:var(--brand);min-height:1.1em}
